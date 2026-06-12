@@ -1,0 +1,78 @@
+Raw input: {"message":"chao"}
+Raw input: 
+JSON decode error: Syntax error
+Raw input: 
+JSON decode error: Syntax error
+Raw input: 
+JSON decode error: Syntax error
+Raw input: 
+JSON decode error: Syntax error
+Raw input: 
+JSON decode error: Syntax error
+Raw input: {"message":"hj"}
+Raw input: {"message":"chao ban"}
+Raw input: {"message":"chao"}
+Raw input: {"message":"chao"}
+Raw input: {"message":"toi muon mua banh"}
+Raw input: {"message":"hi"}
+Raw input: {"message":"chao ban"}
+Raw input: {"message":"f"}
+Raw input: {"message":"chao"}
+Raw input: {"message":"toi muon mua banh"}
+Kết nối cơ sở dữ liệu thành công: 127.0.0.1 via TCP/IP
+Raw input: {"message":"hi"}
+Kết nối cơ sở dữ liệu thành công: 127.0.0.1 via TCP/IP
+Raw input: {"message":"bạn có bánh gì"}
+SQL Query: SELECT danhmuc.name AS type, sanpham.TieuDe, sanpham.Gia, sanpham.MoTa 
+                FROM sanpham 
+                INNER JOIN danhmuc ON sanpham.MaDMuc = danhmuc.id AND (LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ?)
+Params: ["%b\u1ea1n%","%c\u00f3%","%b\u00e1nh%","%g\u00ec%"]
+Kết nối cơ sở dữ liệu thành công: 127.0.0.1 via TCP/IP
+Raw input: {"message":"tôi muốn Matcha Chocolate Dream"}
+SQL Query: SELECT danhmuc.name AS type, sanpham.TieuDe, sanpham.Gia, sanpham.MoTa 
+                FROM sanpham 
+                INNER JOIN danhmuc ON sanpham.MaDMuc = danhmuc.id AND (LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ?)
+Params: ["%t\u00f4i%","%mu\u1ed1n%","%matcha%","%chocolate%","%dream%"]
+Kết nối cơ sở dữ liệu thành công: 127.0.0.1 via TCP/IP
+Raw input: {"message":"hi"}
+Kết nối cơ sở dữ liệu thành công: 127.0.0.1 via TCP/IP
+Raw input: {"message":"bạn có bánh gì"}
+SQL Query: SELECT danhmuc.name AS type, sanpham.TieuDe, sanpham.Gia, sanpham.MoTa 
+                FROM sanpham 
+                INNER JOIN danhmuc ON sanpham.MaDMuc = danhmuc.id AND ( OR LOWER(sanpham.TieuDe) LIKE ?)
+Params: ["%b\u00e1nh%"]
+SQL Error: Lỗi chuẩn bị truy vấn SQL: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'OR LOWER(sanpham.TieuDe) LIKE ?)' at line 3
+Error: Lỗi truy vấn SQL: Lỗi chuẩn bị truy vấn SQL: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'OR LOWER(sanpham.TieuDe) LIKE ?)' at line 3
+Error: Không tìm thấy file config.php tại C:\xampp\htdocs\bakeryweb\chatbot../config/config.php
+Kết nối cơ sở dữ liệu thành công: 127.0.0.1 via TCP/IP
+Raw input: {"message":"bạn có bánh gì"}
+SQL Query: SELECT danhmuc.name AS type, sanpham.TieuDe, sanpham.Gia, sanpham.MoTa 
+                FROM sanpham 
+                INNER JOIN danhmuc ON sanpham.MaDMuc = danhmuc.id AND (LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ?)
+Params: ["%b\u1ea1n%","%c\u00f3%","%b\u00e1nh%","%g\u00ec%"]
+Kết nối cơ sở dữ liệu thành công: 127.0.0.1 via TCP/IP
+Raw input: {"message":"hi"}
+Kết nối cơ sở dữ liệu thành công: 127.0.0.1 via TCP/IP
+Raw input: {"message":"tôi muốn bánh KoKo Mango bạn có không?"}
+SQL Query: SELECT danhmuc.name AS type, sanpham.TieuDe, sanpham.Gia, sanpham.MoTa 
+                FROM sanpham 
+                INNER JOIN danhmuc ON sanpham.MaDMuc = danhmuc.id AND (LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ? OR LOWER(sanpham.TieuDe) LIKE ?)
+Params: ["%t\u00f4i%","%mu\u1ed1n%","%b\u00e1nh%","%koko%","%mango%","%b\u1ea1n%","%c\u00f3%","%kh\u00f4ng?%"]
+Kết nối cơ sở dữ liệu thành công: 127.0.0.1 via TCP/IP
+Raw input: {"message":"hi"}
+Kết nối cơ sở dữ liệu thành công: 127.0.0.1 via TCP/IP
+Raw input: {"message":"bạn có bánh gì không?"}
+Context sent to Gemini: Bạn là một chatbot chuyên về bánh ngọt của Cái Tiệm Bánh Ngọt, một tiệm bánh nổi tiếng tại TP. Hồ Chí Minh. Dưới đây là thông tin về tiệm:
+- **Tên tiệm**: Cái Tiệm Bánh Ngọt
+- **Địa chỉ**: 123 Đường Bánh Ngọt, Quận 1, TP. Hồ Chí Minh
+- **Số điện thoại**: (028) 1234-5678
+- **Giờ mở cửa**: 8:00 - 22:00, tất cả các ngày trong tuần
+- **Dịch vụ**: Giao hàng tận nơi, đặt bánh theo yêu cầu
+- **Phương thức thanh toán**: Tiền mặt, chuyển khoản ngân hàng (Vietcombank - VANG DUY THUAN)
+
+Dưới đây là dữ liệu sản phẩm từ cơ sở dữ liệu:
+Không tìm thấy sản phẩm nào liên quan đến 'bạn có bánh gì không?'. Vui lòng kiểm tra lại hoặc liên hệ qua số (028) 1234-5678 để được hỗ trợ.
+Dựa trên dữ liệu này, hãy trả lời câu hỏi sau của người dùng một cách thân thiện và chuyên nghiệp: "bạn có bánh gì không?"
+Lưu ý: Không lặp lại câu 'Chào bạn! Cảm ơn bạn đã liên hệ với Cái Tiệm Bánh Ngọt.' trong phản hồi.
+Error: Lỗi từ API Gemini: API key not valid. Please pass a valid API key.
+Error: Không tìm thấy file config.php tại C:\xampp\htdocs\bakeryweb\chatbot../config/config.php

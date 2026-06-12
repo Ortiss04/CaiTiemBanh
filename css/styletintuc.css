@@ -1,0 +1,714 @@
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding-top: 90px; /* Đã đồng bộ 90px với style.css */
+  padding-bottom: 0;
+}
+
+/* ==============================================
+   NAVBAR & HEADER (ĐỒNG BỘ)
+   ============================================== */
+.navbar-custom {
+  background-color: #396f10;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1030;
+}
+
+.navbar-custom .nav-link {
+  color: white;
+  font-weight: 500;
+  padding: 15px 20px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover {
+  color: #FFEB3B;
+}
+
+/* Hiệu ứng gạch chân (Chỉ hiện trên Desktop) */
+@media (min-width: 992px) {
+  .navbar-custom .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #FFEB3B;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .navbar-custom .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.navbar-brand img {
+  width: 70px;
+  height: auto;
+}
+
+.navbar-nav {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Dropdown Menu (Desktop) */
+.dropdown-menu {
+  background-color: #396f10;
+  border: none;
+  border-radius: 0;
+  margin-top: 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: auto;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  display: block;
+  pointer-events: none;
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdown-item {
+  color: white;
+  padding: 10px 20px;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #4D742C;
+  color: #FFEB3B;
+}
+
+.dropdown-toggle::after {
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+/* ==============================================
+   PRODUCT SPECIFIC STYLES (GIỮ NGUYÊN)
+   ============================================== */
+.hero-section {
+  background: linear-gradient(to right, #c7d7bb, #fffffe);
+  padding: 30px 0;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0; 
+}
+
+.hero-section .container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Product Image */
+.product-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.product-image #main-image { 
+  width: 400px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Thumbnail Gallery */
+.thumbnail-gallery {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.thumbnail-gallery .thumbnail {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: border 0.3s ease;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.thumbnail-gallery .thumbnail.active {
+  border: 2px solid #4CAF50;
+}
+
+/* Product Details */
+.product-details {
+  padding: 20px;
+  background: linear-gradient(to right, #c7d7bb, #fffffe);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-details h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.product-details p {
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.product-details .price {
+  font-size: 20px;
+  color:#b28509;
+  font-weight: bold;
+}
+
+.product-details ul {
+  list-style-type: none !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+.product-details li {
+  margin-bottom: 5px;
+  text-align: left;
+}
+
+/* Add to Cart */
+.add-to-cart {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.quantity-btn {
+  width: 40px;
+  height: 40px;
+  background-color: #f5f5f5;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.quantity-btn:hover {
+  background-color: #e0e0e0;
+}
+
+#quantity {
+  width: 50px;
+  height: 40px;
+  text-align: center;
+  border: none;
+  border-left: 1px solid #ccc;
+  border-right: 1px solid #ccc;
+  font-size: 16px;
+  background-color: #fff;
+}
+
+.add-to-cart-btn {
+  padding: 10px 20px;
+  background-color: #f28c38; /* Màu cam */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #e07b30;
+}
+
+/* Product Description */
+.product-description {
+    padding: 20px;
+    margin: 20px auto;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    max-width: 1200px;
+}
+
+.product-description h2 {
+  font-size: 20px;
+  color: #b28509;
+  margin-bottom: 15px;
+}
+
+.product-description p {
+  font-size: 16px;
+  line-height: 1.6; 
+  margin: 10px 0;
+  color: black;
+}
+
+.product-description ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+.product-description li {
+  margin-bottom: 5px;
+}
+
+.product-description hr {
+  border: 1px solid #b28509;
+  margin: 20px 0;
+}
+
+/* ==============================================
+   FOOTER & SOCIAL
+   ============================================== */
+.social-buttons {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 999;
+}
+
+.social-buttons .btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-facebook { background-color: #1877F2; color: white; }
+.btn-zalo { background-color: #0068FF; color: white; font-weight: bold; }
+.btn-phone { background-color: #4CAF50; color: white; }
+
+.phone-number {
+  position: fixed;
+  left: 80px;
+  bottom: 30px;
+  background-color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  font-weight: bold;
+  color: #4CAF50;
+  z-index: 999;
+}
+
+.footer {
+  background-color: #4D742C;
+  color: white;
+  padding: 40px 0 20px;
+}
+
+.footer-logo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.footer h5 {
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #FFEB3B;
+}
+
+.footer ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.footer ul li { margin-bottom: 10px; }
+
+.footer ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer ul li a:hover { color: #FFEB3B; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 20px;
+  margin-top: 30px;
+  text-align: center;
+}
+
+/* Toast */
+.toast-container { z-index: 1055; }
+.toast { min-width: 300px; }
+.toast-header { background-color: #f8f9fa; }
+.bg-success { background-color: #1a612b !important; }
+.bg-danger { background-color: #dc3545 !important; }
+.text-white { color: white !important; }
+.toast-body .btn-sm { font-size: 14px; padding: 5px 10px; }
+
+/* Cart Section */
+.cart-section { background-color: #f8f9fa; }
+
+/* ==============================================
+   CHATBOT STYLES (ĐỒNG BỘ)
+   ============================================== */
+.chatbot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 350px;
+  height: 500px;
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  z-index: 10000;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  display: none;
+}
+
+.chatbot-header {
+  background-color: #396f10;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  cursor: pointer;
+}
+
+.chatbot-header h5 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.chatbot-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #f9f9f9;
+  overflow: hidden;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #eee;
+  background-color: white;
+  align-items: center;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  outline: none;
+}
+
+.chat-input button {
+  background: none;
+  border: none;
+  color: #396f10;
+  font-size: 20px;
+  margin-left: 10px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.message {
+  max-width: 80%;
+  padding: 10px 15px;
+  border-radius: 15px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.bot-message {
+  background-color: #e9ecef;
+  color: #333;
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+
+.user-message {
+  background-color: #396f10;
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+}
+
+.error-message {
+  background-color: #ffcccc;
+  color: #d8000c;
+  align-self: center;
+}
+
+.chatbot-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background-color: #396f10;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 10000;
+  transition: transform 0.2s;
+}
+
+.chatbot-icon:hover {
+  transform: scale(1.1);
+  background-color: #2d5a0c;
+}
+
+.chatbot-icon i {
+  color: white;
+  font-size: 28px;
+}
+
+/* Các class hỗ trợ minimize chatbot */
+.chatbot-container.minimized .chatbot-body { display: none; }
+.chatbot-container.minimized .chatbot-header h5 { display: none; }
+.chatbot-container.minimized .chatbot-header .btn-close { display: none; }
+.chatbot-container.minimized .chatbot-header::before {
+  content: "\f0e6"; font-family: "Bootstrap Icons"; display: block; font-size: 24px;
+}
+.chatbot-container.minimized {
+  width: 60px; height: 60px; border-radius: 50%; bottom: 20px; right: 20px;
+}
+.chatbot-container.minimized .chatbot-header {
+  border-radius: 50%; padding: 0; width: 100%; height: 100%; justify-content: center;
+}
+
+/* ==============================================
+   RESPONSIVE DESIGN (TABLET & MOBILE)
+   ============================================== */
+@media (max-width: 768px) {
+  .hero-section .container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .product-image {
+    margin-bottom: 0;
+  }
+
+  .add-to-cart {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .add-to-cart-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .product-description {
+        padding: 15px;
+        margin: 15px;
+        width: auto;
+    }
+
+    .product-description h2 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+
+    .product-description p {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 12px;
+    }
+
+    .product-description ul {
+        padding-left: 20px;
+    }
+
+    .product-description li {
+        margin-bottom: 8px;
+    }
+}
+
+@media (max-width: 576px) {
+  .chatbot-container {
+      width: 90%;
+      height: 70%;
+      bottom: 80px;
+      right: 5%;
+  }
+}
+
+/* Media query for very small devices */
+@media (max-width: 480px) {
+    .product-description {
+        padding: 10px;
+        margin: 10px;
+    }
+}
+
+/* ==============================================
+   MOBILE MENU FIX (ĐỒNG BỘ VỚI STYLE.CSS)
+   ============================================== */
+@media (max-width: 991px) {
+    /* 1. KHUNG CHỨA MENU */
+    .navbar-collapse {
+        background-color: #396f10;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 9999;
+        padding-bottom: 20px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    /* 2. RESET DANH SÁCH */
+    .navbar-nav {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbar-nav .nav-item {
+        width: 100%;
+        border-bottom: none;
+    }
+
+    /* 3. ĐỊNH DẠNG LINK (CHỮ ĐẬM, IN HOA, GIÃN CÁCH) */
+    .navbar-custom .nav-link {
+        color: white !important;
+        padding: 15px 25px;
+        font-weight: 700;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        width: 100%;
+        
+        display: flex !important;
+        justify-content: space-between !important; 
+        align-items: center !important;
+        text-align: left !important;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* 4. TRIỆT TIÊU DẤU + LỖI BÊN TRÁI & GẠCH CHÂN */
+    .navbar-nav .nav-link::before, 
+    .navbar-custom .nav-link::before,
+    .dropdown-toggle::before,
+    .navbar-custom .nav-link::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* 5. TẠO DẤU CỘNG (+) CHUẨN BÊN PHẢI */
+    .dropdown-toggle::after {
+        display: none !important; /* Tắt mũi tên Bootstrap */
+    }
+    
+    .nav-item.dropdown .nav-link::after {
+        content: '+' !important;
+        display: block !important;
+        border: none !important;
+        font-size: 24px;
+        font-weight: 400;
+        color: rgba(255,255,255,0.5);
+        line-height: 1;
+        margin-left: auto;
+        transform: none;
+        transition: transform 0.3s ease;
+        position: static;
+        width: auto; height: auto; background: none;
+    }
+
+    /* Khi mở menu */
+    .nav-item.dropdown .nav-link[aria-expanded="true"]::after {
+        content: '-' !important; 
+        color: #fff;
+        transform: rotate(180deg);
+    }
+
+    /* 6. MENU CON (SUB-MENU) */
+    .dropdown-menu {
+        position: static !important;
+        float: none;
+        width: 100%;
+        box-shadow: none;
+        background-color: #2d580c;
+        padding: 0;
+        border: none;
+        margin: 0;
+        display: none;
+    }
+
+    .dropdown-menu.show {
+        display: block;
+    }
+
+    .dropdown-item {
+        color: #ccc;
+        padding: 12px 20px 12px 40px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        text-transform: capitalize;
+        font-weight: normal;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+    }
+    
+    .dropdown-item:hover {
+        background-color: rgba(255,255,255,0.05);
+        color: #FFEB3B;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

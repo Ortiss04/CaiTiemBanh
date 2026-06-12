@@ -1,0 +1,623 @@
+body {
+  font-family: 'Arial', sans-serif;
+  padding-top: 90px; /* Đảm bảo đồng bộ với padding-top trong style.css */
+}
+
+/* Navbar */
+.navbar-custom {
+  background-color: #396f10;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1030;
+}
+
+.navbar-custom .nav-link {
+  color: white;
+  font-weight: 500;
+  padding: 15px 20px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover {
+  color: #FFEB3B;
+}
+
+.navbar-custom .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: #FFEB3B;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.navbar-brand img {
+  width: 70px;
+  height: auto;
+}
+
+.navbar-nav {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  background-color: #396f10;
+  border: none;
+  border-radius: 0;
+  margin-top: 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: auto;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  display: block;
+  pointer-events: none;
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdown-item {
+  color: white;
+  padding: 10px 20px;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #4D742C;
+  color: #FFEB3B;
+}
+
+.dropdown-toggle::after {
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+/* Menu điều hướng */
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+nav ul li {
+  margin: 0; /* Loại bỏ margin để khoảng cách giữa các liên kết được điều chỉnh hoàn toàn bằng padding */
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500; /* Đồng bộ với font-weight của .nav-link */
+  padding: 15px 20px; /* Đồng bộ với padding của .nav-link trong style.css */
+  transition: color 0.3s ease; /* Đồng bộ hiệu ứng màu */
+}
+
+nav ul li a:hover {
+  color: #FFEB3B; /* Đồng bộ màu hover */
+}
+
+/* Các phần khác giữ nguyên */
+.hero-section {
+  background: linear-gradient(to right, #fff, #fff);
+  padding: 50px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.updated-date {
+  text-align: center;
+  font-size: 15px;
+  color: #777;
+}
+
+.note1 {
+  top: 20%;
+  left: 10%;
+  font-size: 40px;
+  transform: rotate(-15deg);
+}
+
+.note2 {
+  top: 30%;
+  right: 20%;
+  font-size: 30px;
+  transform: rotate(20deg);
+}
+
+.note3 {
+  bottom: 15%;
+  left: 15%;
+  font-size: 35px;
+  transform: rotate(10deg);
+}
+
+.social-buttons {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 999;
+}
+
+.social-buttons .btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-facebook {
+  background-color: #1877F2;
+  color: white;
+}
+
+.btn-zalo {
+  background-color: #0068FF;
+  color: white;
+  font-weight: bold;
+}
+
+.btn-phone {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.phone-number {
+  position: fixed;
+  left: 80px;
+  bottom: 30px;
+  background-color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+  color: #4CAF50;
+  z-index: 999;
+}
+
+.footer {
+  background-color: #4D742C;
+  color: white;
+  padding: 40px 0 20px;
+}
+
+.footer-logo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.footer h5 {
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #FFEB3B;
+}
+
+.footer ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.footer ul li {
+  margin-bottom: 10px;
+}
+
+.footer ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer ul li a:hover {
+  color: #FFEB3B;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 20px;
+  margin-top: 30px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .slogan {
+    font-size: 2rem;
+  }
+
+  .cake-image {
+    margin-top: 30px;
+  }
+}
+/* Giao diện chatbot */
+.chatbot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 450px;
+  height: 300px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  transition: all 0.3s ease; /* Hiệu ứng mượt mà khi thay đổi kích thước */
+}
+
+.chatbot-container.minimized {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.chatbot-header {
+  background-color: #c0392b;
+  color: white;
+  padding: 10px;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chatbot-body {
+  padding: 10px;
+  max-height: 400px;
+  overflow-y: auto;
+  display: block;
+}
+
+.chat-messages {
+  height: 200px;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.chat-input {
+  display: flex;
+  gap: 5px;
+}
+
+.user-message {
+  color: #22c584;
+  text-align: right;
+  margin-left: auto;
+}
+
+.bot-message {
+  color: #0e9219;
+  text-align: left;
+  margin-right: auto;
+}
+
+.chatbot-container.minimized .chatbot-body {
+  display: none;
+}
+
+.chatbot-container.minimized .chatbot-header {
+  border-radius: 50%; /* Hình tròn khi thu nhỏ */
+  padding: 15px;
+  justify-content: center;
+}
+
+.chatbot-container.minimized .chatbot-header h5 {
+  margin: 0;
+  font-size: 16px;
+  font-family: "Roboto", sans-serif;
+}
+
+.chatbot-container.minimized .chatbot-header h5::before {
+  content: "\f0e6"; /* Icon Bootstrap */
+  font-family: "Bootstrap Icons";
+}
+
+.chatbot-container.minimized .chatbot-header h5 {
+  display: none;
+}
+
+.chatbot-container.minimized .chatbot-header .btn-close {
+  display: none;
+}
+
+.chatbot-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background-color: #138b41;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.chatbot-icon i {
+  color: white;
+  font-size: 24px;
+}
+
+.chatbot-icon:hover {
+  background-color: #20b43e;
+}
+
+.chatbot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 350px;
+  height: 500px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  display: none;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.chatbot-header {
+  background: #1ebe6b;
+  color: white;
+  padding: 10px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chatbot-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 5px;
+}
+
+.chat-input button {
+  margin-left: 5px;
+}
+
+.message {
+  margin: 5px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  max-width: 80%;
+}
+
+.user-message {
+  background: #079449;
+  color: white;
+  margin-left: auto;
+  border-bottom-right-radius: 0;
+  width: fit-content;
+}
+
+.bot-message {
+  background: #f1f1f1;
+  margin-right: auto;
+  border-bottom-left-radius: 0;
+}
+
+.error-message {
+  background: #ffcccc;
+  color: #d8000c;
+  margin-right: auto;
+  border-bottom-left-radius: 0;
+}
+
+.loading-dots span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #007bff;
+  border-radius: 50%;
+  margin: 0 2px;
+  animation: dots 1.5s infinite;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes dots {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px 0;
+}
+
+.btn-cart {
+    background-color: #0a8149;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.btn-cart:hover {
+    background-color: #588e17;
+    color: white;
+}
+
+.btn-cart i {
+    margin-right: 5px;
+}
+@media (max-width: 991px) {
+    /* 1. KHUNG CHỨA MENU */
+    .navbar-collapse {
+        background-color: #396f10; /* Nền xanh đồng nhất */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 9999;
+        padding-bottom: 20px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    /* 2. RESET DANH SÁCH */
+    .navbar-nav {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbar-nav .nav-item {
+        width: 100%;
+        border-bottom: none; /* Xóa viền đậm mặc định */
+    }
+
+    /* 3. ĐỊNH DẠNG LINK (CHỮ) */
+    .navbar-custom .nav-link {
+        color: white !important;
+        padding: 15px 30px; /* Lề rộng giống mẫu */
+        font-weight: 700; /* Chữ đậm */
+        font-size: 14px;
+        text-transform: uppercase; /* VIẾT HOA TOÀN BỘ */
+        letter-spacing: 2px; /* Giãn cách chữ rộng */
+        width: 100%;
+        
+        /* Dùng Flexbox: Chữ trái, Dấu + phải */
+        display: flex !important;
+        justify-content: space-between !important; 
+        align-items: center !important;
+        text-align: left !important;
+        border-bottom: 1px solid rgba(255,255,255,0.05); /* Đường kẻ siêu mờ */
+    }
+
+    /* 4. TRIỆT TIÊU DẤU + LỖI BÊN TRÁI */
+    .navbar-nav .nav-link::before, 
+    .navbar-custom .nav-link::before,
+    .dropdown-toggle::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* 5. TRIỆT TIÊU GẠCH CHÂN MÀU VÀNG CỦA DESKTOP */
+    .navbar-custom .nav-link::after {
+        display: none !important; 
+    }
+
+    /* 6. TẠO DẤU CỘNG (+) CHUẨN BÊN PHẢI */
+    /* Tắt mũi tên tam giác mặc định */
+    .dropdown-toggle::after {
+        display: none !important;
+    }
+    
+    /* Tạo dấu + mới bằng ::after của thẻ a */
+    .nav-item.dropdown .nav-link::after {
+        content: '+' !important;
+        display: block !important;
+        border: none !important;
+        
+        font-size: 24px;
+        font-weight: 400; /* Mảnh tinh tế */
+        color: rgba(255,255,255,0.5); /* Màu trắng mờ giống ảnh */
+        line-height: 1;
+        margin-left: auto; /* Đẩy sát phải */
+        transform: none; /* Reset transform cũ */
+        transition: transform 0.3s ease;
+        position: static; /* Không tuyệt đối */
+        width: auto; height: auto; background: none; /* Reset style gạch chân */
+    }
+
+    /* Khi menu mở ra (Bootstrap thêm class 'show' cho nav-link hoặc aria-expanded=true) */
+    .nav-item.dropdown .nav-link[aria-expanded="true"]::after {
+        content: '-' !important; 
+        color: #fff; /* Sáng lên khi mở */
+        transform: rotate(180deg);
+    }
+
+    /* 7. MENU CON (SUB-MENU) */
+    .dropdown-menu {
+        position: static !important;
+        float: none;
+        width: 100%;
+        box-shadow: none;
+        background-color: #2d580c; /* Màu nền tối hơn chút */
+        padding: 0;
+        border: none;
+        margin: 0;
+        display: none;
+    }
+
+    .dropdown-menu.show {
+        display: block;
+    }
+
+    .dropdown-item {
+        color: #ccc; /* Màu chữ xám nhạt */
+        padding: 12px 20px 12px 40px; /* Thụt đầu dòng */
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        text-transform: capitalize; /* Viết hoa chữ cái đầu */
+        font-weight: normal;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+    }
+    
+    .dropdown-item:hover {
+        background-color: rgba(255,255,255,0.05);
+        color: #FFEB3B;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

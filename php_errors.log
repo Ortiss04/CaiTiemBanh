@@ -1,0 +1,2 @@
+[10-May-2025 16:18:57 Europe/Berlin] PHP Warning:  include(../config/config.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bakeryweb\sp1.php on line 6
+[10-May-2025 16:18:57 Europe/Berlin] PHP Warning:  include(): Failed opening '../config/config.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bakeryweb\sp1.php on line 6
